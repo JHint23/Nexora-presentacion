@@ -61,8 +61,142 @@
     @keyframes fadeUpSpring {
       0% {
         opacity: 0;
-        transform: translateY(18px) scale(0.985);
+        transform: translateY(32px) scale(0.92);
       }
+      60% {
+        opacity: 1;
+        transform: translateY(-7px) scale(1.02);
+      }
+      80% {
+        transform: translateY(3px) scale(0.995);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Tarjetas que caen desde arriba con rebote */
+    @keyframes dropBounce {
+      0% {
+        opacity: 0;
+        transform: translateY(-48px) rotate(-1.5deg) scale(0.94);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(8px) rotate(0.6deg) scale(1.015);
+      }
+      78% {
+        transform: translateY(-4px) rotate(-0.3deg) scale(0.995);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+    }
+
+    /* Rebote elástico en chips y badges */
+    @keyframes popBounce {
+      0% {
+        opacity: 0;
+        transform: scale(0.55) translateY(12px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.1) translateY(-3px);
+      }
+      80% {
+        transform: scale(0.96) translateY(1px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Flotación suave continua para tarjetas destacadas */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-16px, 18px) scale(1.08); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -14px) scale(1.07); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-15deg); }
+      100% { transform: translateX(250%) skewX(-15deg); }
+    }
+
+    .animate-blob-1 { animation: floatSlow 8s ease-in-out infinite; }
+    .animate-blob-2 { animation: floatReverse 10s ease-in-out infinite; }
+
+    /* Animación escalonada automática al activar una diapositiva */
+    .slide-container.active .anim-item {
+      opacity: 0;
+      animation: fadeUpSpring 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .slide-container.active .anim-drop {
+      opacity: 0;
+      animation: dropBounce 0.78s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .slide-container.active .anim-pop {
+      opacity: 0;
+      animation: popBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .slide-container.active .anim-d1 { animation-delay: 0.05s; }
+    .slide-container.active .anim-d2 { animation-delay: 0.14s; }
+    .slide-container.active .anim-d3 { animation-delay: 0.23s; }
+    .slide-container.active .anim-d4 { animation-delay: 0.32s; }
+    .slide-container.active .anim-d5 { animation-delay: 0.41s; }
+    .slide-container.active .anim-d6 { animation-delay: 0.50s; }
+    .slide-container.active .anim-d7 { animation-delay: 0.59s; }
+    .slide-container.active .anim-d8 { animation-delay: 0.68s; }
+
+    /* Micro-interacciones con rebote al pasar el cursor */
+    .interactive-card {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 16px 30px -10px rgba(47, 111, 179, 0.16);
+    }
+    .interactive-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    /* Efecto de brillo que cruza el card */
+    .card-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(-120%) skewX(-15deg);
+      pointer-events: none;
+    }
+    .card-shine:hover::after {
+      animation: shimmerSweep 0.85s ease-out;
+    }
+
+    /* Flotación sutil post-entrada */
+    .float-idle {
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
       100% {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -210,8 +344,8 @@
           </p>
 
           <div class="anim-item anim-d5 mt-10 grid gap-4 sm:grid-cols-2">
-            <div class="interactive-card rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex items-center gap-4">
-              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-action-primary text-white font-bold text-sm shadow-xs">
+            <div class="anim-drop anim-d5 interactive-card card-shine rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex items-center gap-4">
+              <div class="float-idle flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-action-primary text-white font-bold text-sm shadow-xs">
                 ASY
               </div>
               <div>
@@ -220,8 +354,8 @@
               </div>
             </div>
 
-            <div class="interactive-card rounded-2xl border border-blue-100 bg-blue-50/40 p-5 flex items-center gap-4">
-              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white border border-blue-200 text-action-primary shadow-2xs">
+            <div class="anim-drop anim-d6 interactive-card card-shine rounded-2xl border border-blue-100 bg-blue-50/40 p-5 flex items-center gap-4">
+              <div class="float-idle flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white border border-blue-200 text-action-primary shadow-2xs" style="animation-delay: 0.6s;">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
                 </svg>
@@ -284,18 +418,18 @@
 
           <!-- Situación identificada y consecuencia -->
           <div class="flex flex-col justify-between gap-5">
-            <div class="anim-item anim-d3 interactive-card rounded-2xl border border-amber-200 bg-amber-50/40 p-6">
+            <div class="anim-drop anim-d3 interactive-card card-shine rounded-2xl border border-amber-200 bg-amber-50/40 p-6">
               <h3 class="text-sm font-bold uppercase tracking-wide text-amber-900">Situación identificada</h3>
               <p class="mt-2 text-sm text-slate-700">La información se distribuye entre medios desconectados:</p>
               <div class="mt-4 flex flex-wrap gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-transform hover:scale-105">Boletas</span>
-                <span class="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-transform hover:scale-105">Apuntes</span>
-                <span class="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-transform hover:scale-105">Llamadas</span>
-                <span class="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-transform hover:scale-105">WhatsApp</span>
+                <span class="anim-pop anim-d4 inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-transform hover:scale-110 hover:-rotate-2 cursor-default">Boletas</span>
+                <span class="anim-pop anim-d5 inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-transform hover:scale-110 hover:rotate-2 cursor-default">Apuntes</span>
+                <span class="anim-pop anim-d6 inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-transform hover:scale-110 hover:-rotate-2 cursor-default">Llamadas</span>
+                <span class="anim-pop anim-d7 inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-transform hover:scale-110 hover:rotate-2 cursor-default">WhatsApp</span>
               </div>
             </div>
 
-            <div class="anim-item anim-d4 interactive-card rounded-2xl border border-red-200 bg-red-50/40 p-6 flex-1 flex flex-col justify-center">
+            <div class="anim-drop anim-d4 interactive-card card-shine rounded-2xl border border-red-200 bg-red-50/40 p-6 flex-1 flex flex-col justify-center">
               <div class="flex items-center justify-between">
                 <h3 class="text-sm font-bold uppercase tracking-wide text-red-900">Consecuencia operativa</h3>
                 <span class="rounded-full bg-red-100 px-2.5 py-0.5 text-[11px] font-semibold text-red-700">Ruptura de trazabilidad</span>
@@ -304,15 +438,15 @@
                 Dificultad para relacionar y dar seguimiento a las etapas de una operación:
               </p>
               <div class="mt-4 flex flex-wrap items-center gap-1.5 text-xs font-bold">
-                <span class="rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-0.5">Solicitud</span>
-                <span class="text-red-500 animate-pulse">→</span>
-                <span class="rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-0.5">Cotización</span>
-                <span class="text-red-500 animate-pulse">→</span>
-                <span class="rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-0.5">Pedido</span>
-                <span class="text-red-500 animate-pulse">→</span>
-                <span class="rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-0.5">Trabajo</span>
-                <span class="text-red-500 animate-pulse">→</span>
-                <span class="rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-0.5">Entrega</span>
+                <span class="anim-pop anim-d4 rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-1 hover:scale-105 cursor-default">Solicitud</span>
+                <span class="text-red-500 animate-bounce">→</span>
+                <span class="anim-pop anim-d5 rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-1 hover:scale-105 cursor-default">Cotización</span>
+                <span class="text-red-500 animate-bounce" style="animation-delay: 0.1s;">→</span>
+                <span class="anim-pop anim-d6 rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-1 hover:scale-105 cursor-default">Pedido</span>
+                <span class="text-red-500 animate-bounce" style="animation-delay: 0.2s;">→</span>
+                <span class="anim-pop anim-d7 rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-1 hover:scale-105 cursor-default">Trabajo</span>
+                <span class="text-red-500 animate-bounce" style="animation-delay: 0.3s;">→</span>
+                <span class="anim-pop anim-d8 rounded-lg bg-white border border-red-200 px-2.5 py-1.5 text-slate-800 transition-transform hover:-translate-y-1 hover:scale-105 cursor-default">Entrega</span>
               </div>
             </div>
           </div>
@@ -339,51 +473,51 @@
 
         <!-- 4 Áreas de Gestión (8 Módulos) -->
         <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="anim-item anim-d2 interactive-card rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+          <article class="anim-drop anim-d2 interactive-card card-shine rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Gestión 01</span>
               <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">2</span>
             </div>
             <h3 class="mt-3 text-base font-bold text-slate-900">Administración</h3>
             <div class="mt-3 flex flex-wrap gap-1.5">
-              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">Gestión general</span>
-              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">Catálogo</span>
+              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 transition-transform hover:scale-105">Gestión general</span>
+              <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 transition-transform hover:scale-105">Catálogo</span>
             </div>
           </article>
 
-          <article class="anim-item anim-d3 interactive-card rounded-2xl border border-amber-200 bg-white p-5 shadow-2xs">
+          <article class="anim-drop anim-d3 interactive-card card-shine rounded-2xl border border-amber-200 bg-white p-5 shadow-2xs">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Gestión 02</span>
               <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700 font-bold text-xs">1</span>
             </div>
             <h3 class="mt-3 text-base font-bold text-slate-900">Recursos</h3>
             <div class="mt-3 flex flex-wrap gap-1.5">
-              <span class="rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-semibold text-amber-800">Inventario</span>
+              <span class="rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-semibold text-amber-800 transition-transform hover:scale-105">Inventario</span>
             </div>
           </article>
 
-          <article class="anim-item anim-d4 interactive-card rounded-2xl border border-emerald-200 bg-white p-5 shadow-2xs">
+          <article class="anim-drop anim-d4 interactive-card card-shine rounded-2xl border border-emerald-200 bg-white p-5 shadow-2xs">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Gestión 03</span>
               <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 font-bold text-xs">2</span>
             </div>
             <h3 class="mt-3 text-base font-bold text-slate-900">Comercial</h3>
             <div class="mt-3 flex flex-wrap gap-1.5">
-              <span class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-semibold text-emerald-800">Comercial</span>
-              <span class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-semibold text-emerald-800">Finanzas</span>
+              <span class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-semibold text-emerald-800 transition-transform hover:scale-105">Comercial</span>
+              <span class="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-semibold text-emerald-800 transition-transform hover:scale-105">Finanzas</span>
             </div>
           </article>
 
-          <article class="anim-item anim-d5 interactive-card rounded-2xl border border-blue-200 bg-white p-5 shadow-2xs">
+          <article class="anim-drop anim-d5 interactive-card card-shine rounded-2xl border border-blue-200 bg-white p-5 shadow-2xs">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-action-primary">Gestión 04</span>
               <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-action-soft text-action-ink font-bold text-xs">3</span>
             </div>
             <h3 class="mt-3 text-base font-bold text-slate-900">Operaciones</h3>
             <div class="mt-3 flex flex-wrap gap-1.5">
-              <span class="rounded-lg bg-action-soft border border-action-soft px-2.5 py-1 text-xs font-semibold text-action-ink">Operaciones</span>
-              <span class="rounded-lg bg-action-soft border border-action-soft px-2.5 py-1 text-xs font-semibold text-action-ink">Documentos</span>
-              <span class="rounded-lg bg-action-soft border border-action-soft px-2.5 py-1 text-xs font-semibold text-action-ink">Notif. y solicitudes</span>
+              <span class="rounded-lg bg-action-soft border border-action-soft px-2.5 py-1 text-xs font-semibold text-action-ink transition-transform hover:scale-105">Operaciones</span>
+              <span class="rounded-lg bg-action-soft border border-action-soft px-2.5 py-1 text-xs font-semibold text-action-ink transition-transform hover:scale-105">Documentos</span>
+              <span class="rounded-lg bg-action-soft border border-action-soft px-2.5 py-1 text-xs font-semibold text-action-ink transition-transform hover:scale-105">Notif. y solicitudes</span>
             </div>
           </article>
         </div>
@@ -464,7 +598,7 @@
           </div>
 
           <!-- Vista previa UI Nexora (Mock visual) -->
-          <div class="anim-item anim-d4 interactive-card rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <div class="anim-drop anim-d4 interactive-card card-shine rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
               <div class="flex items-center gap-2">
                 <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
@@ -526,7 +660,7 @@
 
         <div class="mt-8 grid gap-6 md:grid-cols-2">
           <!-- Bloque Inventario -->
-          <div class="anim-item anim-d2 interactive-card rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between">
+          <div class="anim-drop anim-d2 interactive-card card-shine rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -570,7 +704,7 @@
           </div>
 
           <!-- Bloque Operaciones -->
-          <div class="anim-item anim-d3 interactive-card rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between">
+          <div class="anim-drop anim-d3 interactive-card card-shine rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -638,7 +772,7 @@
 
         <div class="mt-6 grid gap-5 lg:grid-cols-3">
           <!-- Columna 1: Infraestructura propuesta -->
-          <div class="anim-item anim-d2 interactive-card rounded-2xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between">
+          <div class="anim-drop anim-d2 interactive-card card-shine rounded-2xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
                 <h3 class="text-sm font-bold text-slate-900">Infraestructura propuesta</h3>
@@ -698,7 +832,7 @@
           </div>
 
           <!-- Columna 2: Modelo de suscripción por empresa (Destacado) -->
-          <div class="anim-item anim-d3 interactive-card rounded-2xl border-2 border-action-primary bg-action-soft/35 p-5 flex flex-col justify-between shadow-sm">
+          <div class="anim-drop anim-d3 interactive-card card-shine rounded-2xl border-2 border-action-primary bg-action-soft/35 p-5 flex flex-col justify-between shadow-sm">
             <div>
               <div class="flex items-center justify-between mb-3">
                 <h3 class="text-sm font-bold text-action-ink">Suscripción por empresa</h3>
@@ -707,7 +841,7 @@
 
               <!-- Planes -->
               <div class="space-y-2.5">
-                <div class="flex items-center justify-between rounded-xl border border-action-soft bg-white px-4 py-3 shadow-2xs transition-transform hover:scale-[1.02]">
+                <div class="anim-pop anim-d4 flex items-center justify-between rounded-xl border border-action-soft bg-white px-4 py-3 shadow-2xs transition-transform hover:scale-[1.03]">
                   <div>
                     <p class="text-sm font-bold text-slate-900">Base</p>
                     <p class="text-xs text-slate-500">5 usuarios incluidos</p>
@@ -718,7 +852,7 @@
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between rounded-xl border border-action-soft bg-white px-4 py-3 shadow-2xs transition-transform hover:scale-[1.02]">
+                <div class="anim-pop anim-d5 flex items-center justify-between rounded-xl border border-action-soft bg-white px-4 py-3 shadow-2xs transition-transform hover:scale-[1.03]">
                   <div>
                     <p class="text-sm font-bold text-slate-900">Equipo</p>
                     <p class="text-xs text-slate-500">10 usuarios incluidos</p>
@@ -729,7 +863,7 @@
                   </div>
                 </div>
 
-                <div class="flex items-center justify-between rounded-xl border border-action-soft bg-white px-4 py-3 shadow-2xs transition-transform hover:scale-[1.02]">
+                <div class="anim-pop anim-d6 flex items-center justify-between rounded-xl border border-action-soft bg-white px-4 py-3 shadow-2xs transition-transform hover:scale-[1.03]">
                   <div>
                     <p class="text-sm font-bold text-slate-900">Empresa</p>
                     <p class="text-xs text-slate-500">20 usuarios incluidos</p>
@@ -763,7 +897,7 @@
           </div>
 
           <!-- Columna 3: Referencias de Mercado -->
-          <div class="anim-item anim-d4 interactive-card rounded-2xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between">
+          <div class="anim-drop anim-d4 interactive-card card-shine rounded-2xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
                 <h3 class="text-sm font-bold text-slate-900">Referencias de mercado</h3>
@@ -824,7 +958,7 @@
         <div class="animate-blob-2 absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-slate-200/70 blur-2xl pointer-events-none"></div>
 
         <div class="relative z-10 mx-auto max-w-3xl">
-          <div class="anim-item anim-d1 mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-action-primary text-white font-extrabold text-3xl shadow-md transition-transform hover:scale-105">
+          <div class="anim-drop anim-d1 float-idle mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-action-primary text-white font-extrabold text-3xl shadow-md transition-transform hover:scale-110">
             N
           </div>
 
